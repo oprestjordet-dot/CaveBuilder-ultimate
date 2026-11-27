@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cave Builder Ultimate</title>
+<style>
+body {
+  margin: 0;
+  background: #17251d;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+h1 { color: #79df55; }
+#world {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  max-width: 500px;
+  margin: 15px auto;
+  gap: 2px;
+  padding: 8px;
+}
+.block {
+  aspect-ratio: 1;
+  background: #68a947;
+  border: 1px solid #263d27;
+  font-size: 22px;
+  display: grid;
+  place-items: center;
+  touch-action: manipulation;
+}
+button {
+  padding: 13px;
+  margin: 4px;
+  border: 0;
+  border-radius: 9px;
+  font-size: 16px;
+}
+</style>
+</head>
+<body>
+<h1>⛏️ CAVE BUILDER</h1>
+<p>Bygg din egen verden!</p>
+
+<div>
+  <button onclick="choose('🟩')">🌱 Gress</button>
+  <button onclick="choose('🟫')">🟫 Jord</button>
+  <button onclick="choose('🪨')">🪨 Stein</button>
+  <button onclick="choose('🪵')">🪵 Tre</button>
+  <button onclick="choose('')">❌ Fjern</button>
+</div>
+
+<div id="world"></div>
+<p id="status">Valgt blokk: 🌱 Gress</p>
+<button onclick="resetWorld()">🔄 Ny verden</button>
+
+<script>
+const world = document.getElementById("world");
+let selected = "🟩";
+let blocks = Array(100).fill("🟩");
+
+function draw() {
+  world.innerHTML = "";
+  blocks.forEach((block, i) => {
+    const tile = document.createElement("div");
+    tile.className = "block";
+    tile.textContent = block;
+    tile.onclick = () => {
+      blocks[i] = selected;
+      draw();
+    };
+    world.appendChild(tile);
+  });
+}
+
+function choose(block) {
+  selected = block;
+  document.getElementById("status").textContent =
+    block ? "Valgt blokk: " + block : "Valgt: Fjern blokk";
+}
+
+function resetWorld() {
+  blocks = Array(100).fill("🟩");
+  draw();
+}
+
+draw();
+</script>
+</body>
+</html>
